@@ -6,11 +6,13 @@
 <title>날씨 앱</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
-    padding: 20px;
+    min-height: 100dvh;
+    padding: clamp(8px, 2.5vw, 20px);
     color: #333;
     transition: background 0.6s ease;
   }
@@ -27,7 +29,7 @@
     margin: 0 auto;
     background: rgba(255,255,255,0.95);
     border-radius: 20px;
-    padding: 30px;
+    padding: clamp(14px, 3vw, 30px);
     box-shadow: 0 20px 60px rgba(0,0,0,0.3);
     transition: background 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
   }
@@ -76,19 +78,7 @@
   body.theme-night .current {
     background: linear-gradient(135deg, #4653a8, #5b3d84);
   }
-  @media (max-width: 600px) {
-    body { padding: 10px; }
-    .container { padding: 18px 14px; border-radius: 14px; }
-    h1 { font-size: 1.35rem; margin-bottom: 14px; }
-    .current { padding: 18px; }
-    .current .temp { font-size: 2.4rem; }
-    .current .emoji { font-size: 3rem; }
-    .controls { gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-    .controls .search-box { flex: 1 1 100%; }
-    .controls > button { flex: 1 1 auto; }
-    input[type="text"], button { padding: 10px 12px; font-size: 0.95rem; }
-  }
-  h1 { font-size: 1.6rem; margin-bottom: 20px; color: #2c3e50; }
+  h1 { font-size: clamp(1.3rem, 3.5vw, 1.6rem); margin-bottom: 20px; color: #2c3e50; }
   .controls {
     display: flex;
     gap: 10px;
@@ -124,10 +114,10 @@
     align-items: center;
     justify-content: space-between;
   }
-  .current .temp { font-size: 3rem; font-weight: 700; }
+  .current .temp { font-size: clamp(2.2rem, 7vw, 3rem); font-weight: 700; }
   .current .desc { font-size: 1.2rem; opacity: 0.9; margin-top: 5px; }
   .current .meta { font-size: 0.95rem; opacity: 0.85; margin-top: 8px; }
-  .current .emoji { font-size: 4rem; }
+  .current .emoji { font-size: clamp(2.6rem, 9vw, 4rem); }
   .current .feels { font-size: 0.9rem; opacity: 0.85; margin-top: 4px; }
   .sun-bar {
     display: flex;
@@ -198,15 +188,7 @@
     flex: 1 1 0;            /* 7일 컨테이너 폭을 균등 분할 */
     min-width: 0;           /* flex 축소 허용 */
   }
-  @media (max-width: 600px) {
-    .forecast { width: 100%; }
-    .day { flex: 1 1 0; min-width: 0; }  /* 모바일: 7일 화면 폭 균등 분할 */
-  }
-  /* 24시간 예보: 한 줄에 8개씩 3줄 (10일 예보와 비슷한 카드 폭) */
-  @media (max-width: 600px) {
-    .hourly { gap: 6px; }
-    .hourly .hour { padding: 10px 4px; }
-  }
+  /* 24시간 예보: 기본 8열 × 3줄, 모바일은 하단 미디어 쿼리에서 4열 */
   .day .date { font-weight: 600; color: #2c3e50; margin-bottom: 6px; }
   .day .emoji { font-size: 1.8rem; margin: 4px 0; }
   .day .temps { color: #555; }
@@ -230,8 +212,7 @@
     margin-right: 4px;
     vertical-align: middle;
   }
-  #rainChart { display:block; width: 100%; height: 180px; background: #f7f8fc; border-radius: 12px; }
-  @media (max-width: 600px) { #rainChart { height: 140px; } }
+  #rainChart { display:block; width: 100%; height: clamp(140px, 22vw, 180px); background: #f7f8fc; border-radius: 12px; }
   .map-section { margin-bottom: 25px; }
   .aqi-section { margin-bottom: 25px; }
   .aqi-grid {
@@ -264,7 +245,7 @@
     overflow: hidden;
     box-shadow: 0 4px 14px rgba(0,0,0,0.12);
   }
-  #map { height: 420px; width: 100%; }
+  #map { height: clamp(320px, 45vw, 420px); width: 100%; }
   .map-info {
     position: absolute;
     bottom: 8px;
@@ -293,9 +274,7 @@
     gap: 6px;
   }
   .leaflet-container { background: #aadaff; }
-  @media (max-width: 600px) {
-    #map { height: 320px; }
-  }
+  .map-timestamp-slider input[type="range"] { width: 140px; }
   /* ===== 지역 검색 드롭다운 ===== */
   .search-box { position: relative; flex: 1; min-width: 0; }
   .search-results {
@@ -369,9 +348,41 @@
   .modal-hour-title { font-size: 0.95rem; font-weight: 600; color: #2c3e50; margin-bottom: 8px; }
   .modal-hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 8px; }
   .modal-hours .hour { min-width: 0; flex: none; }
+  /* ===== 반응형 ===== */
   @media (max-width: 600px) {
-    .modal-card { padding: 16px 12px; }
+    body { padding: 10px; }
+    .container { padding: 18px 14px; border-radius: 14px; }
+    h1 { margin-bottom: 14px; }
+    .current { padding: 18px; }
+    .controls { gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .controls .search-box { flex: 1 1 100%; }
+    .controls > button { flex: 1 1 auto; }
+    input[type="text"], button { padding: 10px 12px; font-size: 0.95rem; }
+    .sun-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 10px; }
+    .hourly { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .hourly .hour { padding: 10px 4px; }
+    .forecast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .chart-section .section-title { flex-wrap: wrap; gap: 6px; }
+    .chart-legend { flex-wrap: wrap; gap: 8px; }
+    .aqi-grid { gap: 6px; }
+    .aqi-card { padding: 12px 8px; }
+    .map-timestamp-slider { gap: 4px; padding: 5px 8px; }
+    .map-timestamp-slider input[type="range"] { width: 90px; }
+    .modal-card { padding: 16px 12px; max-height: 92vh; max-height: 92dvh; }
     .modal-hours { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+  }
+  @media (max-width: 400px) {
+    .container { padding: 14px 10px; }
+    .current .meta { font-size: 0.85rem; }
+    .hourly { gap: 5px; }
+    .hour { padding: 9px 3px; }
+    .hour .emoji { font-size: 1.5rem; }
+    .forecast { gap: 5px; }
+    .day { padding: 10px 2px; font-size: 0.76rem; }
+    .day .emoji { font-size: 1.5rem; }
+    .aqi-card .label { font-size: 0.72rem; }
+    .aqi-card .value { font-size: 1.35rem; }
+    .modal-hours { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }
   }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -400,7 +411,7 @@
       <div class="map-info"><span class="time-label" id="map-time">--:--</span> · 영상 시각</div>
       <div class="map-timestamp-slider">
         <button id="map-prev" title="이전">◀</button>
-        <input type="range" id="map-slider" min="0" max="0" value="0" style="width:140px;">
+        <input type="range" id="map-slider" min="0" max="0" value="0">
         <button id="map-play" title="재생">▶</button>
       </div>
     </div>
