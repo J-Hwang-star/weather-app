@@ -359,8 +359,9 @@
     .controls > button { flex: 1 1 auto; }
     input[type="text"], button { padding: 10px 12px; font-size: 0.95rem; }
     .sun-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 10px; }
-    .hourly { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .hourly .hour { padding: 10px 4px; }
+    .hourly-wrap { scroll-snap-type: x proximity; }
+    .hourly { display: flex; gap: 8px; }
+    .hourly .hour { flex: 0 0 76px; padding: 10px 4px; scroll-snap-align: start; }
     .forecast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .chart-section .section-title { flex-wrap: wrap; gap: 6px; }
     .chart-legend { flex-wrap: wrap; gap: 8px; }
@@ -375,7 +376,7 @@
     .container { padding: 14px 10px; }
     .current .meta { font-size: 0.85rem; }
     .hourly { gap: 5px; }
-    .hour { padding: 9px 3px; }
+    .hourly .hour { flex: 0 0 72px; padding: 9px 3px; }
     .hour .emoji { font-size: 1.5rem; }
     .forecast { gap: 5px; }
     .day { padding: 10px 2px; font-size: 0.76rem; }
